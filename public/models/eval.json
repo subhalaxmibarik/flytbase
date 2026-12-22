@@ -1,0 +1,210 @@
+{
+ "iou_threshold": 0.3,
+ "note": "Node CPU, same ONNX graph as the browser build. Stored day boxes come from YOLOX-s, so day numbers are agreement with a larger model, not accuracy. Night numbers are against human labels.",
+ "models": [
+  {
+   "model": "yolox_tiny",
+   "mean_ms": 43,
+   "size_mb": 20.2
+  },
+  {
+   "model": "yolox_nano",
+   "mean_ms": 19,
+   "size_mb": 3.7
+  }
+ ],
+ "results": [
+  {
+   "model": "yolox_tiny",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.3,
+   "frames": 58,
+   "stored_boxes": 90,
+   "detected": 53,
+   "matched": 52,
+   "recall": 0.58,
+   "precision": 0.98
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people only",
+   "score_threshold": 0.3,
+   "frames": 58,
+   "stored_boxes": 37,
+   "detected": 27,
+   "matched": 27,
+   "recall": 0.73,
+   "precision": 1
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.15,
+   "frames": 58,
+   "stored_boxes": 90,
+   "detected": 67,
+   "matched": 64,
+   "recall": 0.71,
+   "precision": 0.96
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people only",
+   "score_threshold": 0.15,
+   "frames": 58,
+   "stored_boxes": 37,
+   "detected": 33,
+   "matched": 31,
+   "recall": 0.84,
+   "precision": 0.94
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.3,
+   "frames": 20,
+   "stored_boxes": 34,
+   "detected": 17,
+   "matched": 16,
+   "recall": 0.47,
+   "precision": 0.94
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people only",
+   "score_threshold": 0.3,
+   "frames": 20,
+   "stored_boxes": 31,
+   "detected": 17,
+   "matched": 16,
+   "recall": 0.52,
+   "precision": 0.94
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.15,
+   "frames": 20,
+   "stored_boxes": 34,
+   "detected": 27,
+   "matched": 18,
+   "recall": 0.53,
+   "precision": 0.67
+  },
+  {
+   "model": "yolox_tiny",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people only",
+   "score_threshold": 0.15,
+   "frames": 20,
+   "stored_boxes": 31,
+   "detected": 26,
+   "matched": 18,
+   "recall": 0.58,
+   "precision": 0.69
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.3,
+   "frames": 58,
+   "stored_boxes": 90,
+   "detected": 31,
+   "matched": 31,
+   "recall": 0.34,
+   "precision": 1
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people only",
+   "score_threshold": 0.3,
+   "frames": 58,
+   "stored_boxes": 37,
+   "detected": 21,
+   "matched": 21,
+   "recall": 0.57,
+   "precision": 1
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.15,
+   "frames": 58,
+   "stored_boxes": 90,
+   "detected": 49,
+   "matched": 44,
+   "recall": 0.49,
+   "precision": 0.9
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "day clip frame (vs YOLOX-s)",
+   "classes": "people only",
+   "score_threshold": 0.15,
+   "frames": 58,
+   "stored_boxes": 37,
+   "detected": 32,
+   "matched": 27,
+   "recall": 0.73,
+   "precision": 0.84
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.3,
+   "frames": 20,
+   "stored_boxes": 34,
+   "detected": 8,
+   "matched": 8,
+   "recall": 0.24,
+   "precision": 1
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people only",
+   "score_threshold": 0.3,
+   "frames": 20,
+   "stored_boxes": 31,
+   "detected": 8,
+   "matched": 8,
+   "recall": 0.26,
+   "precision": 1
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people + vehicles",
+   "score_threshold": 0.15,
+   "frames": 20,
+   "stored_boxes": 34,
+   "detected": 16,
+   "matched": 14,
+   "recall": 0.41,
+   "precision": 0.88
+  },
+  {
+   "model": "yolox_nano",
+   "kind": "night thermal still (vs human labels)",
+   "classes": "people only",
+   "score_threshold": 0.15,
+   "frames": 20,
+   "stored_boxes": 31,
+   "detected": 15,
+   "matched": 13,
+   "recall": 0.42,
+   "precision": 0.87
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+// A scripted watch used only by the tests.
+const at = (hhmm, next = 0) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m + next * 1440; };
+const raw = [
+  // time, next day, zone, altitude m, battery %, dock status, description
+  ['11:50', 0, 'dock', 6, 98, 'launching', 'Docking pad clear, drone launching'],
+  ['11:54', 0, 'gate', 32, 91, 'airborne', 'Main gate closed, no activity'],
+  ['12:00', 0, 'garage', 28, 82, 'airborne', 'Blue Ford F150 entering garage'],
+  ['12:04', 0, 'garage', 24, 74, 'airborne', 'Person in hi-vis vest unloading boxes from blue Ford F150'],
+  ['12:09', 0, 'fence', 40, 65, 'airborne', 'Fence line clear'],
+  ['15:12', 0, 'gate', 30, 93, 'airborne', 'White delivery van stopped at main gate'],
+  ['15:14', 0, 'gate', 24, 88, 'airborne', 'Courier leaving package at main gate'],
+  ['15:18', 0, 'garage', 30, 80, 'airborne', 'Garage door closed, driveway empty'],
+  ['15:23', 0, 'fence', 38, 70, 'airborne', 'Dog running along fence line'],
+  ['17:36', 0, 'gate', 32, 92, 'airborne', 'Grey sedan driving slowly past main gate'],
+  ['17:40', 0, 'garage', 28, 84, 'airborne', 'Blue Ford F150 entering garage'],
+  ['17:46', 0, 'dock', 18, 71, 'airborne', 'Person in hi-vis vest walking across docking pad'],
+  ['17:50', 0, 'fence', 40, 62, 'airborne', 'Fence line clear'],
+  ['20:30', 0, 'gate', 34, 66, 'airborne', 'Grey sedan parked outside main gate, headlights off'],
+  ['20:35', 0, 'fence', 38, 54, 'airborne', 'Two stray dogs near fence line'],
+  ['20:41', 0, 'garage', 30, 38, 'airborne', 'Garage lit, driveway empty'],
+  ['20:49', 0, 'dock', 14, 18, 'returning', 'Docking pad clear, drone returning'],
+  ['23:52', 0, 'dock', 6, 99, 'launching', 'Docking pad clear, drone launching'],
+  ['23:56', 0, 'gate', 32, 92, 'airborne', 'Grey sedan driving slowly past main gate'],
+  ['23:58', 0, 'gate', 26, 88, 'airborne', 'Hooded person standing at main gate'],
+  ['00:01', 1, 'gate', 22, 83, 'airborne', 'Hooded person still at main gate, looking at keypad'],
+  ['00:06', 1, 'garage', 30, 74, 'airborne', 'Garage dark, door closed'],
+  ['00:11', 1, 'fence', 34, 66, 'airborne', 'Hooded person walking along fence line'],
+  ['00:14', 1, 'fence', 24, 60, 'airborne', 'Hooded person climbing fence'],
+  ['00:16', 1, 'garage', 26, 56, 'airborne', 'Hooded person running toward garage'],
+  ['00:18', 1, 'garage', 22, 52, 'airborne', 'Hooded person trying garage side door'],
+  ['00:21', 1, 'gate', 32, 47, 'airborne', 'Grey sedan waiting outside main gate, engine running'],
+  ['00:25', 1, 'fence', 28, 39, 'airborne', 'Hooded person climbing back over fence'],
+  ['00:28', 1, 'gate', 34, 33, 'airborne', 'Grey sedan driving away from main gate'],
+  ['00:33', 1, 'dock', 8, 25, 'returning', 'Docking pad clear, drone landing'],
+  ['03:05', 1, 'dock', 6, 97, 'launching', 'Docking pad clear, drone launching'],
+  ['03:09', 1, 'fence', 36, 90, 'airborne', 'Fox crossing under fence'],
+  ['03:14', 1, 'garage', 30, 81, 'airborne', 'Smoke rising from garage roof'],
+  ['03:16', 1, 'garage', 34, 77, 'airborne', 'Smoke and flames at garage'],
+  ['03:22', 1, 'gate', 36, 66, 'airborne', 'Fire truck entering main gate'],
+  ['03:40', 1, 'dock', 8, 31, 'returning', 'Docking pad clear, drone landing'],
+];
+export const scenario = () => raw.map(([time, nd, zone, alt, battery, dock, text], i) =>
+  ({ id: 'F' + String(i + 1).padStart(2, '0'), t: at(time, nd), zone, alt, battery, dock, text }));

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightjar</title>
+<meta name="description" content="A multi-agent drone security analyst. Every alert says why it was raised and what it was based on.">
+<meta name="theme-color" content="#315E91">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icons and flat illustrations, drawn once and reused with <use>. Nav icons take the text colour; illustrations carry their own. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="n-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.500" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.500" width="7.5" height="7.5" rx="1.5"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="1.500"/></symbol>
+  <symbol id="n-live" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.500l5-3v9l-5-3"/></symbol>
+  <symbol id="n-fleet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.600"/><path d="M9.800 9.800L6.300 6.300M14.200 9.800l3.500-3.500M9.800 14.200l-3.500 3.500M14.200 14.200l3.500 3.500"/><circle cx="5" cy="5" r="2.200"/><circle cx="19" cy="5" r="2.200"/><circle cx="5" cy="19" r="2.200"/><circle cx="19" cy="19" r="2.200"/></symbol>
+  <symbol id="n-alerts" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M12 8v5M12 16.500v.5"/></symbol>
+  <symbol id="n-footage" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="16" cy="16" r="3.600"/><path d="M18.600 18.600L21.500 21.500"/></symbol>
+  <symbol id="n-common" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.500"/><circle cx="15" cy="12" r="5.500"/></symbol>
+  <symbol id="n-agents" viewBox="0 0 24 24"><rect x="4" y="7.500" width="16" height="12" rx="3"/><path d="M12 3.500v4M9 12.500v1.500M15 12.500v1.500M9.500 17h5"/></symbol>
+  <symbol id="n-reports" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="n-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+  <symbol id="n-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="n-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="n-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="n-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500"/><rect x="13.500" y="4" width="6.500" height="6.500"/><rect x="4" y="13.500" width="6.500" height="6.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500"/></symbol>
+  <symbol id="n-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+  <symbol id="n-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.500v3"/></symbol>
+
+  <!-- illustrations: flat fills, 2px ink outline, 48x48 -->
+  <symbol id="il-drone" viewBox="0 0 48 48"><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 19L10 13M32 19l6-6M16 29l-6 6M32 29l6 6" fill="none"/><ellipse cx="8" cy="11.500" rx="6" ry="2.500" fill="#6CA6D9"/><ellipse cx="40" cy="11.500" rx="6" ry="2.500" fill="#6CA6D9"/><ellipse cx="8" cy="36.500" rx="6" ry="2.500" fill="#6CA6D9"/><ellipse cx="40" cy="36.500" rx="6" ry="2.500" fill="#6CA6D9"/><rect x="14" y="16" width="20" height="16" rx="6" fill="#315E91"/><circle cx="24" cy="24" r="5.500" fill="#fff"/><circle cx="24" cy="24" r="2.200" fill="#27364B" stroke="none"/></g></symbol>
+  <symbol id="il-radar" viewBox="0 0 48 48"><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="19" fill="#E6F1FA"/><path d="M24 24V5a19 19 0 0 1 16.500 9.500z" fill="#55B99A" stroke="none" opacity=".75"/><circle cx="24" cy="24" r="12" fill="none" stroke="#6CA6D9"/><circle cx="24" cy="24" r="5" fill="none" stroke="#6CA6D9"/><path d="M24 24L40.500 14.500" fill="none"/><circle cx="19" cy="31" r="3" fill="#E87979"/><circle cx="24" cy="24" r="1.600" fill="#27364B" stroke="none"/></g></symbol>
+  <symbol id="il-shield" viewBox="0 0 48 48"><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4.500l15 5.500v11c0 9-6 16-15 20.500C15 37 9 30 9 21V10z" fill="#315E91"/><path d="M24 4.500l15 5.500v11c0 9-6 16-15 20.500z" fill="#6CA6D9" stroke="none" opacity=".35"/><path d="M16.500 24l5.500 5.500 10-11" fill="none" stroke="#fff" stroke-width="3.500"/></g></symbol>
+  <symbol id="il-camera" viewBox="0 0 48 48"><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 14l2.500-5h9l2.500 5z" fill="#F2B85B"/><rect x="5" y="14" width="38" height="26" rx="5" fill="#F2B85B"/><circle cx="24" cy="27" r="9" fill="#fff"/><circle cx="24" cy="27" r="5" fill="#315E91"/><circle cx="37" cy="20" r="1.800" fill="#27364B" stroke="none"/></g></symbol>
+  <symbol id="il-pin" viewBox="0 0 48 48"><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="43" rx="10" ry="2.500" fill="#E5EAF1" stroke="none"/><path d="M24 42S10 29 10 19.500a14 14 0 0 1 28 0C38 29 24 42 24 42z" fill="#E87979"/><circle cx="24" cy="19.500" r="5.500" fill="#fff"/></g></symbol>
+  <symbol id="ag-detector" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#DCEBF8"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30l9 9" stroke-width="4.500" stroke="#315E91" fill="none"/><circle cx="22" cy="22" r="11" fill="#fff"/><circle cx="22" cy="18.500" r="3" fill="#315E91" stroke="none"/><path d="M15.500 28a6.500 5 0 0 1 13 0z" fill="#315E91" stroke="none"/></g></symbol>
+  <symbol id="ag-identifier" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#E3F4EE"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="12" width="34" height="24" rx="4" fill="#fff"/><circle cx="17.500" cy="22" r="4" fill="#55B99A"/><path d="M11 31a6.500 5 0 0 1 13 0z" fill="#55B99A"/><path d="M28 20h8M28 25h8M28 30h5" fill="none"/></g></symbol>
+  <symbol id="ag-tracker" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#FDF1DC"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 36c7-1 5-9 13-10s8-9 14-11" fill="none" stroke-dasharray="3 4"/><circle cx="10" cy="36" r="4" fill="#F2B85B"/><path d="M37 26s-6-5-6-9a6 6 0 0 1 12 0c0 4-6 9-6 9z" fill="#E87979" transform="translate(-6 -6)"/><circle cx="31" cy="11.500" r="2" fill="#fff" stroke="none"/></g></symbol>
+  <symbol id="ag-verifier" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#E6F1FA"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="10" width="24" height="29" rx="3" fill="#fff"/><rect x="18" y="7" width="12" height="7" rx="2" fill="#315E91"/><path d="M17 26l5 5 9-10" fill="none" stroke="#55B99A" stroke-width="3.500"/></g></symbol>
+  <symbol id="ag-master" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#E8EFF7"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 15V9" fill="none"/><circle cx="24" cy="8" r="3" fill="#F2B85B"/><rect x="10" y="15" width="28" height="23" rx="7" fill="#315E91"/><circle cx="18.500" cy="25" r="4" fill="#fff"/><circle cx="29.500" cy="25" r="4" fill="#fff"/><circle cx="18.500" cy="25" r="1.600" fill="#27364B" stroke="none"/><circle cx="29.500" cy="25" r="1.600" fill="#27364B" stroke="none"/><path d="M19 32.500c3 2 7 2 10 0" fill="none" stroke="#fff"/></g></symbol>
+  <symbol id="ag-output" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#FBE9E9"/><g stroke="#27364B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12h24a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H22l-8 7v-7h-2a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#E87979"/><path d="M16 20h16M16 26h10" fill="none" stroke="#fff" stroke-width="2.500"/></g></symbol>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#315E91"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><g fill="#6CA6D9" stroke="#fff" stroke-width="1.600"><circle cx="9" cy="9" r="3"/><circle cx="23" cy="9" r="3"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="23" r="3"/></g><circle cx="16" cy="16" r="3" fill="#F2B85B"/></symbol>
+</defs></svg>
+
+<div class="app">
+<aside class="side" id="side" aria-label="Main navigation">
+  <button class="brand" data-act="view" data-v="overview" aria-label="Nightjar, go to overview">
+    <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+    <span><b>Nightjar</b><small>Drone security analyst</small></span>
+  </button>
+  <nav class="navlist" id="navlist">
+    <button class="nav-item" data-act="view" data-v="overview"><svg class="ni" aria-hidden="true"><use href="#n-overview"/></svg>Overview</button>
+    <button class="nav-item" data-act="view" data-v="live"><svg class="ni" aria-hidden="true"><use href="#n-live"/></svg>Live Monitoring</button>
+    <button class="nav-item" data-act="view" data-v="fleet"><svg class="ni" aria-hidden="true"><use href="#n-fleet"/></svg>Drone Fleet</button>
+    <button class="nav-item" data-act="view" data-v="alerts"><svg class="ni" aria-hidden="true"><use href="#n-alerts"/></svg>Security Alerts<span class="n" id="navAlerts" hidden></span></button>
+    <button class="nav-item" data-act="view" data-v="footage"><svg class="ni" aria-hidden="true"><use href="#n-footage"/></svg>Footage Intelligence</button>
+    <button class="nav-item" data-act="view" data-v="common"><svg class="ni" aria-hidden="true"><use href="#n-common"/></svg>Common Points</button>
+    <button class="nav-item" data-act="view" data-v="agents"><svg class="ni" aria-hidden="true"><use href="#n-agents"/></svg>AI Agent Activity</button>
+    <button class="nav-item" data-act="view" data-v="reports"><svg class="ni" aria-hidden="true"><use href="#n-reports"/></svg>Shift Reports</button>
+    <button class="nav-item" data-act="view" data-v="settings"><svg class="ni" aria-hidden="true"><use href="#n-settings"/></svg>Settings</button>
+  </nav>
+  <div class="side-foot">
+    <div class="replay"><svg aria-hidden="true"><use href="#il-radar"/></svg><div><b>Replay mode</b><small>A recorded night. This is not a live drone feed.</small></div></div>
+  </div>
+</aside>
+<div class="scrim" data-act="menu" hidden></div>
+
+<div class="mainwrap">
+<header class="top">
+  <button class="btn icon menu" data-act="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#n-menu"/></svg></button>
+  <h2 class="crumb" id="crumb">Overview</h2>
+  <div class="top-r">
+    <button id="voice" class="btn icon" data-act="voice"></button>
+    <div id="who"></div>
+    <button id="undo" class="btn" type="button" data-act="undo" hidden>Undo</button>
+    <button class="btn inv" data-act="invite">Invite</button>
+    <button class="btn primary" data-act="page" data-v="askform">Ask</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Overview -->
+<section class="view" data-view="overview">
+  <div class="welcome">
+    <div class="w-text">
+      <p class="eyebrow" id="when"></p>
+      <h1 id="hello">Welcome back</h1>
+      <p id="summary" class="lead" aria-live="polite"></p>
+      <p class="mstat"><i class="dot ok"></i><span id="mstat"></span></p>
+      <div class="qa" aria-label="Quick actions">
+        <button class="btn primary" data-act="watch"><svg class="i" aria-hidden="true"><use href="#n-live"/></svg>Watch live</button>
+        <button class="btn" data-act="page" data-v="askform"><svg class="i" aria-hidden="true"><use href="#n-footage"/></svg>Ask a question</button>
+        <button class="btn" data-act="report"><svg class="i" aria-hidden="true"><use href="#n-reports"/></svg>Shift report</button>
+        <button class="btn" data-act="addDrone"><svg class="i" aria-hidden="true"><use href="#n-fleet"/></svg>Add a drone</button>
+      </div>
+    </div>
+    <div class="w-il" aria-hidden="true"><svg class="il l"><use href="#il-radar"/></svg><svg class="il xl"><use href="#il-drone"/></svg><svg class="il m"><use href="#il-shield"/></svg></div>
+  </div>
+  <div id="kpis" class="stats"></div>
+  <div class="cols">
+    <section class="card"><div class="card-h"><h2>Needs attention</h2><button class="btn sm" data-act="view" data-v="alerts">All alerts</button></div><div id="attn"></div></section>
+    <section class="card" id="scen"></section>
+  </div>
+</section>
+
+<!-- 2. Live Monitoring -->
+<section class="view" data-view="live" hidden>
+  <div class="ph"><div><h1>Live Monitoring</h1><p class="dim">The camera view for the frame you select, with what the agents found in it. It replays a recorded night.</p></div></div>
+  <div class="live" id="live">
+    <div class="live-main">
+      <div class="cam" id="cam" role="img"><video id="clip" muted loop playsinline hidden></video><img id="photo" alt="" hidden><div id="boxes"></div><div id="lboxes"></div><div id="hud"></div><div id="tiles"></div></div>
+      <div class="card objbar"><span class="lbl">Detected in this frame</span><div id="objs"></div></div>
+      <div class="card night"><div class="transport" id="transport"></div>
+        <div class="stripwrap"><div class="lanes"><span>Gate</span><span>Garage</span><span>Fence</span><span>Pad</span><span>Battery</span></div>
+        <div class="stripscroll"><div class="strip" id="strip" tabindex="0" role="slider" aria-label="Frame" aria-valuemin="1"><svg id="over"></svg><div id="tip" hidden></div></div></div></div></div>
+    </div>
+    <aside class="live-side">
+      <section class="card"><div class="card-h"><h3>Map</h3></div><div class="map" id="map"></div></section>
+      <section class="card"><div class="card-h"><h3>Recent detections</h3></div><div id="recent"></div></section>
+      <section class="card"><div class="card-h"><h3>Active alerts</h3><button class="btn sm" data-act="view" data-v="alerts">Open</button></div><div id="liveal"></div></section>
+      <section class="card"><div class="card-h"><h3>Agent activity</h3><button class="btn sm" data-act="view" data-v="agents">Details</button></div><div id="lagents"></div></section>
+    </aside>
+  </div>
+  <div id="det"></div>
+</section>
+
+<!-- 3. Drone Fleet -->
+<section class="view" data-view="fleet" hidden>
+  <div class="ph"><div><h1>Drone Fleet</h1><p class="dim">Where each drone is, how much battery it has, and which places have gone unwatched.</p></div><button class="btn primary" data-act="addDrone">Add a drone</button></div>
+  <div id="fleet"></div>
+  <section class="card mt"><div class="card-h"><h2>Coverage</h2><span class="dim">Which drone last saw each place</span></div><div id="cover"></div></section>
+  <section class="card mt"><div class="card-h"><h2>Mission log</h2></div><div id="mlog"></div></section>
+</section>
+
+<!-- 4. Security Alerts -->
+<section class="view" data-view="alerts" hidden>
+  <div class="ph"><div><h1>Security Alerts</h1><p class="dim">Every alert says why it was raised and what it was based on.</p></div><button class="btn" data-act="report"><svg class="i" aria-hidden="true"><use href="#n-reports"/></svg>Shift report</button></div>
+  <div id="alerts"></div>
+</section>
+
+<!-- 5. Footage Intelligence -->
+<section class="view" data-view="footage" hidden>
+  <div class="ph"><div><h1>Footage Intelligence</h1><p class="dim">Ask about the night, or search the frame index. Answers list the frames they used.</p></div></div>
+  <section class="card ask">
+    <div class="ask-h"><svg class="il m" aria-hidden="true"><use href="#ag-master"/></svg><div><h2>Ask Nightjar</h2><p class="dim">Questions are answered from the frame index and cite the frames.</p></div></div>
+    <form id="askform"><input id="askq" type="text" placeholder="Who was at the gate?" aria-label="Ask a question" autocomplete="off" maxlength="300"><button type="button" class="btn icon" id="mic" data-act="mic" aria-label="Ask by voice" title="Ask by voice"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn primary">Ask</button></form>
+    <div id="prompts"></div><div id="reply" hidden></div>
+  </section>
+  <section class="card mt">
+    <div class="card-h"><h2>Frame index</h2><div class="tools"><input id="q" type="search" placeholder="Search footage" aria-label="Search footage"><div class="seg" id="fmode"></div><button class="btn" data-act="export"><svg class="i" aria-hidden="true"><use href="#n-download"/></svg>Download</button></div></div>
+    <div class="bar"><div id="filters"></div><span class="dim"><b id="count"></b> shots</span></div>
+    <div id="frames"></div>
+  </section>
+</section>
+
+<!-- 6. Common Points -->
+<section class="view" data-view="common" hidden>
+  <div class="ph"><div><h1>Common Points</h1><p class="dim">Where more than one drone saw the same person or vehicle, who has been seen, and what happened when.</p></div></div>
+  <section class="card"><div class="card-h"><h2>Seen by more than one drone</h2><svg class="il s" aria-hidden="true"><use href="#il-pin"/></svg></div><div id="common"></div></section>
+  <div class="cols mt"><section class="card"><div class="card-h"><h2>Visitors</h2></div><div id="ents"></div></section><section class="card"><div class="card-h"><h2>Event log</h2></div><div id="log"></div></section></div>
+</section>
+
+<!-- 7. AI Agent Activity -->
+<section class="view" data-view="agents" hidden>
+  <div class="ph"><div><h1>AI Agent Activity</h1><p class="dim">Six agents work on every frame, in order. Each hands its report to the next.</p></div></div>
+  <div id="crew"></div>
+  <div id="trace"></div>
+  <div class="cols mt"><section class="card" id="real"></section><section class="card" id="evalt"></section></div>
+</section>
+
+<!-- 8. Shift Reports -->
+<section class="view" data-view="reports" hidden>
+  <div class="ph"><div><h1>Shift Reports</h1><p class="dim">The night so far, as one page you can print or save as a PDF.</p></div><div class="go"><button class="btn" data-act="export"><svg class="i" aria-hidden="true"><use href="#n-download"/></svg>Download data</button><button class="btn primary" data-act="print">Print or save as PDF</button></div></div>
+  <article class="card rep" id="report"></article>
+</section>
+
+<!-- 9. Settings -->
+<section class="view" data-view="settings" hidden>
+  <div class="ph"><div><h1>Settings</h1><p class="dim">Alert rules, who can see this, and the voice.</p></div></div>
+  <section class="card"><div class="card-h"><h2>Alert rules</h2><span id="delta" class="dim" aria-live="polite"></span><span class="dim">The number on the right is how many alerts a rule has raised so far.</span></div><div id="rules"></div></section>
+  <div class="cols mt">
+    <section class="card"><div class="card-h"><h2>Team and sharing</h2></div><div id="team"></div></section>
+    <section class="card"><div class="card-h"><h2>Voice and data</h2></div>
+      <div class="setrow"><div><b>Voice alerts</b><p class="dim" id="vstate">Off</p></div><button class="btn" data-act="voice" id="vbtn">Turn on</button></div>
+      <div class="setrow"><div><b>Scenarios</b><p class="dim">Remove the scenarios you replayed from the Overview page.</p></div><button class="btn" data-act="scenReset">Reset</button></div>
+      <div class="setrow"><div><b>Footage credits</b><p class="dim">Where the clips and pictures came from.</p></div><button class="btn" data-act="credits">View</button></div>
+    </section>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

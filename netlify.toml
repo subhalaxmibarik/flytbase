@@ -1,0 +1,72 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Model weights and the WASM runtime never change under the same name, so let browsers keep them.
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# A plain path such as /fleet (typed, or from an old link) opens the matching page. The app itself uses #/fleet and needs none of this.
+[[redirects]]
+  from = "/overview"
+  to = "/#/overview"
+  status = 302
+
+[[redirects]]
+  from = "/live"
+  to = "/#/live"
+  status = 302
+
+[[redirects]]
+  from = "/fleet"
+  to = "/#/fleet"
+  status = 302
+
+[[redirects]]
+  from = "/alerts"
+  to = "/#/alerts"
+  status = 302
+
+[[redirects]]
+  from = "/footage"
+  to = "/#/footage"
+  status = 302
+
+[[redirects]]
+  from = "/common"
+  to = "/#/common"
+  status = 302
+
+[[redirects]]
+  from = "/agents"
+  to = "/#/agents"
+  status = 302
+
+[[redirects]]
+  from = "/reports"
+  to = "/#/reports"
+  status = 302
+
+[[redirects]]
+  from = "/settings"
+  to = "/#/settings"
+  status = 302

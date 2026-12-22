@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Onest, Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Nightjar architecture: inputs with provenance, six agents, alerts with lifecycle, explanation, and the optional server functions">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#54668a"/></marker>
+    <style>
+      .t{font-size:15px;fill:#0c2148}.s{font-size:12.5px;fill:#54668a}.h{font-size:13px;font-weight:700;fill:#0a2f7a;letter-spacing:.06em}
+      .b{fill:#fff;stroke:#c9d8ee;stroke-width:1.5}.real{fill:#e3f5ea;stroke:#8fcfa5}.part{fill:#e6f0ff;stroke:#9bbdf0}.sim{fill:#fff2dc;stroke:#f0c883}
+      .ag{fill:#0a2f7a}.agt{font-size:14px;font-weight:650;fill:#fff}.ags{font-size:11.5px;fill:#cfe0ff}
+      .ln{stroke:#54668a;stroke-width:1.6;fill:none;marker-end:url(#a)}.dl{stroke:#9aa9c4;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#f4f8fd"/>
+  <text x="30" y="38" font-size="22" font-weight="750" fill="#0c2148">Nightjar: how a frame becomes an alert you can question</text>
+
+  <!-- column headers -->
+  <text class="h" x="30" y="78">1  INPUT, WITH ITS SOURCE</text><text class="h" x="400" y="78">2  SIX AGENTS (RULES, ON EVERY FRAME)</text><text class="h" x="880" y="78">3  WHAT THE PERSON SEES</text>
+
+  <!-- inputs -->
+  <g transform="translate(30,92)">
+    <rect class="b part" width="320" height="64" rx="12"/><text class="t" x="14" y="26" font-weight="650">Recorded clips and thermal stills</text><text class="s" x="14" y="46">stored boxes: YOLOX-s (day), human labels (night)</text>
+    <rect class="b sim" y="76" width="320" height="64" rx="12"/><text class="t" x="14" y="102" font-weight="650">Scenario and typed text</text><text class="s" x="14" y="122">simulated input, tagged as such</text>
+    <rect class="b real" y="152" width="320" height="76" rx="12"/><text class="t" x="14" y="178" font-weight="650">Your photo or video</text><text class="s" x="14" y="198">YOLOX-tiny in browser (WASM), real scores</text><text class="s" x="14" y="215">optional model caption, else motion only</text>
+    <rect class="b real" y="240" width="320" height="64" rx="12"/><text class="t" x="14" y="266" font-weight="650">Run detector on this frame</text><text class="s" x="14" y="286">live YOLOX-tiny, compared with the stored boxes</text>
+  </g>
+  <path class="ln" d="M350 124 H358"/><path class="ln" d="M350 168 H358"/><path class="ln" d="M350 228 H358"/><path class="ln" d="M350 272 H358"/>
+  <rect x="358" y="92" width="38" height="304" rx="10" fill="#fff" stroke="#9bbdf0" stroke-width="1.5"/>
+  <text transform="translate(373,244) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a2f7a">EVIDENCE LAYER</text>
+  <text transform="translate(388,244) rotate(-90)" text-anchor="middle" font-size="11" fill="#54668a">source on every object, score only if measured</text>
+  <path class="ln" d="M396 127 H420"/>
+
+  <!-- agents -->
+  <g transform="translate(420,96)">
+    <g><rect class="ag" width="132" height="62" rx="12"/><text class="agt" x="12" y="26">1 Detector</text><text class="ags" x="12" y="44">what is in view</text></g>
+    <g transform="translate(144,0)"><rect class="ag" width="132" height="62" rx="12"/><text class="agt" x="12" y="26">2 Identifier</text><text class="ags" x="12" y="44">seen before?</text></g>
+    <g transform="translate(288,0)"><rect class="ag" width="132" height="62" rx="12"/><text class="agt" x="12" y="26">3 Movement</text><text class="ags" x="12" y="44">dwell, return, path</text></g>
+    <g transform="translate(0,84)"><rect class="ag" width="132" height="62" rx="12"/><text class="agt" x="12" y="26">4 Verifier</text><text class="ags" x="12" y="44">rules, false alarms</text></g>
+    <g transform="translate(144,84)"><rect class="ag" width="132" height="62" rx="12" fill="#1f6fe0"/><text class="agt" x="12" y="26">5 Master</text><text class="ags" x="12" y="44">one alert per incident</text></g>
+    <g transform="translate(288,84)"><rect class="ag" width="132" height="62" rx="12"/><text class="agt" x="12" y="26">6 Output</text><text class="ags" x="12" y="44">alert, log, speech</text></g>
+  </g>
+  <path class="ln" d="M552 127 H564"/><path class="ln" d="M696 127 H708"/><path class="ln" d="M774 158 V170 H486 V180"/><path class="ln" d="M552 211 H564"/><path class="ln" d="M696 211 H708"/>
+  <text class="s" x="650" y="266">Each agent returns JSON (f.trace).</text><text class="s" x="650" y="282">A model, if set up, gets it too.</text>
+
+  <!-- alerts -->
+  <rect class="b" x="420" y="296" width="420" height="132" rx="14"/>
+  <text class="t" x="436" y="322" font-weight="650">Alert (one per incident)</text>
+  <text class="s" x="436" y="344">stable incident ID, e.g. INC-8E2</text><text class="s" x="436" y="362">rule score (a starting value, not an accuracy)</text><text class="s" x="436" y="380">verification: multi-drone, telemetry, multi-frame,</text><text class="s" x="436" y="396">or single-frame with the next step to confirm it</text>
+  <text class="s" x="436" y="416">open, acknowledged, resolved, false positive + reason</text>
+  <path class="ln" d="M630 242 V296"/>
+  <rect class="b" x="420" y="448" width="420" height="76" rx="14"/><text class="t" x="436" y="474" font-weight="650">explain(), a pure function</text><text class="s" x="436" y="494">what, where, when, why, history, evidence, agents, next steps,</text><text class="s" x="436" y="511">and what the evidence does not prove</text>
+  <path class="ln" d="M630 428 V448"/>
+
+  <!-- UI -->
+  <g transform="translate(880,92)">
+    <rect class="b" width="290" height="420" rx="14"/>
+    <text class="t" x="16" y="30" font-weight="650">Six views, no build step</text>
+    <text class="s" x="16" y="58">Overview  KPIs, scenarios, alerts</text><text class="s" x="16" y="80">Live  camera, map, timeline, detector</text><text class="s" x="16" y="102">Intelligence  ask, common points</text><text class="s" x="16" y="124">Footage  searchable frame index</text><text class="s" x="16" y="146">Fleet  drones, coverage, mission log</text><text class="s" x="16" y="168">Agents  JSON per agent, real vs simulated</text>
+    <line x1="16" y1="188" x2="274" y2="188" stroke="#dbe5f4"/>
+    <text class="t" x="16" y="214" font-weight="650">Ask the index</text><text class="s" x="16" y="236">time windows, counts, repeats, zones;</text><text class="s" x="16" y="253">cites frames, says so when nothing matches</text>
+    <text class="t" x="16" y="288" font-weight="650">Why was this raised?</text><text class="s" x="16" y="310">the drawer built from explain()</text>
+    <line x1="16" y1="330" x2="274" y2="330" stroke="#dbe5f4"/>
+    <text class="s" x="16" y="354">Rules run in the browser. No key reaches it.</text><text class="s" x="16" y="373">A shared watch syncs through /api/room.</text>
+  </g>
+  <path class="ln" d="M840 362 H880"/>
+
+  <!-- server -->
+  <rect x="420" y="544" width="750" height="76" rx="14" fill="#fff" stroke="#c9d8ee" stroke-dasharray="6 5"/>
+  <text class="h" x="436" y="568">NETLIFY FUNCTIONS (SERVER, OPTIONAL)</text>
+  <text class="s" x="436" y="590">/api/ai   per-agent model calls, captions, Q&amp;A wording. Keys live here only. One JSON log line per call.</text><text class="s" x="436" y="608">/api/room   shared watch in Netlify Blobs. Everything above still works without either.</text>
+  <path class="dl" d="M1020 512 V544"/>
+
+  <!-- legend -->
+  <g transform="translate(30,540)"><rect class="b real" width="16" height="16" rx="4"/><text class="s" x="24" y="13">measured / real model</text>
+  <rect class="b part" y="24" width="16" height="16" rx="4"/><text class="s" x="24" y="37">precomputed or dataset</text>
+  <rect class="b sim" y="48" width="16" height="16" rx="4"/><text class="s" x="24" y="61">simulated input</text></g>
+</svg>

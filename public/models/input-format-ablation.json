@@ -1,0 +1,86 @@
+{
+ "model": "yolox_tiny.onnx",
+ "note": "Person class, score 0.3, IoU 0.5, a fixed sample of HIT-UAV val pictures that contain people. A sample, not the test split.",
+ "rows": [
+  {
+   "picture": "grey, inverted (shipped rule)",
+   "input": "BGR, 0-255 (shipped)",
+   "pictures": 60,
+   "people": 439,
+   "tp": 40,
+   "fp": 17,
+   "recall": 0.091,
+   "precision": 0.702
+  },
+  {
+   "picture": "grey, inverted (shipped rule)",
+   "input": "RGB, 0-255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 40,
+   "fp": 17,
+   "recall": 0.091,
+   "precision": 0.702
+  },
+  {
+   "picture": "grey, inverted (shipped rule)",
+   "input": "BGR, /255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0,
+   "precision": null
+  },
+  {
+   "picture": "grey, inverted (shipped rule)",
+   "input": "RGB, /255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0,
+   "precision": null
+  },
+  {
+   "picture": "rainbow-palette rendering, no inversion",
+   "input": "BGR, 0-255 (shipped)",
+   "pictures": 60,
+   "people": 439,
+   "tp": 0,
+   "fp": 3,
+   "recall": 0,
+   "precision": 0
+  },
+  {
+   "picture": "rainbow-palette rendering, no inversion",
+   "input": "RGB, 0-255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 5,
+   "fp": 13,
+   "recall": 0.011,
+   "precision": 0.278
+  },
+  {
+   "picture": "rainbow-palette rendering, no inversion",
+   "input": "BGR, /255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0,
+   "precision": null
+  },
+  {
+   "picture": "rainbow-palette rendering, no inversion",
+   "input": "RGB, /255",
+   "pictures": 60,
+   "people": 439,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0,
+   "precision": null
+  }
+ ]
+}

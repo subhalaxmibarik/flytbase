@@ -1,0 +1,27 @@
+{
+  "name": "nightjar-drone-security-analyst",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node scripts/eval-detector.mjs",
+    "eval:thermal": "node scripts/eval-thermal.mjs public/models/yolox_tiny.onnx",
+    "bench": "node --expose-gc scripts/bench.mjs",
+    "eval:manifest": "node scripts/make-heldout-manifest.mjs",
+    "eval:heldout": "node scripts/eval-heldout.mjs",
+    "eval:input": "node scripts/eval-input-format.mjs"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "onnxruntime-web": "^1.22.0"
+  },
+  "devDependencies": {
+    "onnxruntime-node": "^1.22.0",
+    "sharp": "^0.35.6"
+  }
+}
